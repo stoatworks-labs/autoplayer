@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
   <!--
-    Hardened-runtime entitlements. automitti embeds and spawns an official Node
+    Hardened-runtime entitlements. autoplayer embeds and spawns an official Node
     runtime; these let V8's JIT run and allow the app to load/run the bundled
     Node binary under the hardened runtime required for notarization.
   -->

@@ -89,7 +89,7 @@ export class AtemServer extends EventEmitter {
   /**
    * @param {{port?:number, bind?:string, name?:string, inputCount:number, log?:Function}} opts
    */
-  constructor({ port = ATEM_PORT, bind = '0.0.0.0', name = 'automitti', inputCount = 8, log = () => {} }) {
+  constructor({ port = ATEM_PORT, bind = '0.0.0.0', name = 'autoplayer', inputCount = 8, log = () => {} }) {
     super();
     this.port = port;
     this.bind = bind;

@@ -98,14 +98,14 @@ QLab pushes **no time**: elapsed has to be polled.
     `listName`, and the driver calls it by its type and number.
 13. `actionElapsed` agreed with the wall clock to a few milliseconds.
 
-## 5. QLab's words, automitti's words
+## 5. QLab's words, autoplayer's words
 
 QLab is a cue stack, so `current` is the clip that is running or paused, or else the clip the
 playhead stands by on, and `next` is the clip after that. Only cues of the types in *Cue types
 that are clips* (Video by default) count; a Light or Audio cue between two videos is passed
 over. A clip that runs out stays `current` at 0 left for 2.5 s, so the rules see it end.
 
-| automitti | QLab |
+| autoplayer | QLab |
 |---|---|
 | play | `/cue_id/<clip>/resume` if the clip is paused; nothing if it is running; otherwise `/cue_id/<list>/go` — never a second GO before the first one's clip is seen running |
 | pause | `/cue_id/<clip>/pause` |

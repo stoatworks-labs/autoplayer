@@ -2,7 +2,7 @@
  * The OSC side of Mitti.
  *
  * Mitti takes commands on UDP 51000 and sends feedback to exactly ONE address.
- * automitti becomes that address: it folds the feedback into the playback
+ * autoplayer becomes that address: it folds the feedback into the playback
  * state, and re-sends every packet, byte for byte, to each enabled
  * destination — Companion, a Stream Deck plugin, a second show-control
  * machine. To a destination the feedback looks exactly as if it came from

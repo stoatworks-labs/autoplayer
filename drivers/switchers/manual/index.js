@@ -2,7 +2,7 @@
  * No device: tally is set from the control page or over HTTP
  * (POST /api/switcher {action: 'program'|'preview'|'cut'|'auto', input}).
  * That is how anything that can send HTTP — Companion, a show-control script,
- * a switcher automitti has no driver for — can feed it.
+ * a switcher autoplayer has no driver for — can feed it.
  *
  * Also the smallest complete switcher driver there is, which makes it the one
  * to read first when writing another.

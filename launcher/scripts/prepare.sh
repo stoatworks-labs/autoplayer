@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Assemble the embedded automitti app for the desktop bundle.
+# Assemble the embedded autoplayer app for the desktop bundle.
 #
-# automitti has no build step. Staging it is a copy of server/, web/ and
+# autoplayer has no build step. Staging it is a copy of server/, web/ and
 # package.json, an `npm ci --omit=dev` for its three runtime dependencies (ws,
 # bonjour-service, koffi), and koffi's native addon for the target — koffi
 # ships it as one optional package per platform (@koromix/koffi-<os>-<arch>),
 # so a universal macOS bundle needs both darwin packages side by side.
 #
-# NDI is NOT bundled: automitti loads the NDI runtime already on the machine
+# NDI is NOT bundled: autoplayer loads the NDI runtime already on the machine
 # (NDI Tools) at run time. Shipping libndi would take on NDI's licence terms.
 #
-# Produces src-tauri/node[.exe] and src-tauri/automitti-app/ (both git-ignored;
+# Produces src-tauri/node[.exe] and src-tauri/autoplayer-app/ (both git-ignored;
 # they ship inside the bundle). Run before `npm run tauri build`.
 #
 # NODE_PLATFORM overrides the target (win-x64 / darwin-arm64 / darwin-x64 /
@@ -38,9 +38,9 @@ detect_platform() {
 PLATFORM="${NODE_PLATFORM:-$(detect_platform)}"
 
 HERE="$(cd "$(dirname "$0")/.." && pwd)"     # launcher/
-REPO="$(cd "$HERE/.." && pwd)"               # automitti repo root
+REPO="$(cd "$HERE/.." && pwd)"               # autoplayer repo root
 TAURI="$HERE/src-tauri"
-APP="$TAURI/automitti-app"
+APP="$TAURI/autoplayer-app"
 
 echo "==> staging the app (server + web)"
 rm -rf "$APP"

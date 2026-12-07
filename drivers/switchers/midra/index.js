@@ -5,7 +5,7 @@
  *
  * Its contract-test rig is Analog Way's own simulator, which cannot be
  * started from a test: run one, then
- *   AUTOMITTI_MIDRA_SIM=127.0.0.1:10610 npm test
+ *   AUTOPLAYER_MIDRA_SIM=127.0.0.1:10610 npm test
  * The test takes and cuts on it — never point it at a real frame.
  */
 
@@ -27,7 +27,7 @@ export default {
   ],
   create: ({ settings, log }) => new MidraDriver({ ...settings, log }),
   async testRig() {
-    const at = process.env.AUTOMITTI_MIDRA_SIM;
+    const at = process.env.AUTOPLAYER_MIDRA_SIM;
     if (!at) return null;
     const [host, port] = at.split(':');
     return { settings: { host, port: Number(port) || AWJ_PORT }, close: async () => {} };

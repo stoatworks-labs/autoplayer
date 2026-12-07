@@ -1,5 +1,5 @@
 /*
- * The Bonjour services automitti publishes, so Mitti's own pickers list it:
+ * The Bonjour services autoplayer publishes, so Mitti's own pickers list it:
  *
  *   _osc._udp            Mitti's "Feedback To" dropdown
  *   _switcher_ctrl._udp  Mitti's ATEM device list (what real ATEMs announce)
@@ -40,7 +40,7 @@ export class Advertiser {
              to it. Mitti connects to the FIRST IPv4 a service resolves to, and
              on a machine with a VPN (ZeroTier, Tailscale) that is often not
              the show network. */
-          ...(spec.address ? { host: `automitti-${spec.address.replace(/\./g, '-')}.local` } : {}),
+          ...(spec.address ? { host: `autoplayer-${spec.address.replace(/\./g, '-')}.local` } : {}),
         });
         if (spec.address) {
           const all = service.records.bind(service);

@@ -1,6 +1,6 @@
 # Attributions
 
-automitti is built on other people's work. This file lists what that work is, who did
+autoplayer is built on other people's work. This file lists what that work is, who did
 it, and what it is doing here.
 
 It is generated — the master lists live in the `stoatworks-backend` repo and are
@@ -24,7 +24,7 @@ Same fleet, copied rather than shared: server/lib/hyperdeck/protocol.js, the Bla
 Licence: MIT  
 Copyright: Stoatworks Labs
 
-Same fleet, written from rather than copied: server/lib/analogway.js, the LiveCore driver (drivers/switchers/livecore/: Ascender, NeXtage, SmartMatriX Ultra), the Midra driver (drivers/switchers/midra-classic/: Pulse², Eikos², QuickVu and the rest of the range before 4K) and the simulator drivers/switchers/livecore/sim.mjs were written from openRCS's docs/PROTOCOL.md, docs/NOTES.md and crates/openrcs-server/web/app.js, with no code copied verbatim. From there come the TCP 10500 framing; the LiveCore's preset banks, with GCsta naming the bank on air, and its take as a sweep of the T-bar, because the device's own take verbs stall a real NeXtage; the Midra take GCtak with preset-update mode (CTpmu) turned off first, because it is dead while on; the Midra cut as a GCtba move in two steps, which only lands if the bar is seen to travel; the Midra's silent refusal of an input with no signal, which is why a select is read back; and the PDEV and DEV model maps. openRCS found all of it on a real NeXtage 16 and Pulse²; automitti's drivers have run against the simulator only.
+Same fleet, written from rather than copied: server/lib/analogway.js, the LiveCore driver (drivers/switchers/livecore/: Ascender, NeXtage, SmartMatriX Ultra), the Midra driver (drivers/switchers/midra-classic/: Pulse², Eikos², QuickVu and the rest of the range before 4K) and the simulator drivers/switchers/livecore/sim.mjs were written from openRCS's docs/PROTOCOL.md, docs/NOTES.md and crates/openrcs-server/web/app.js, with no code copied verbatim. From there come the TCP 10500 framing; the LiveCore's preset banks, with GCsta naming the bank on air, and its take as a sweep of the T-bar, because the device's own take verbs stall a real NeXtage; the Midra take GCtak with preset-update mode (CTpmu) turned off first, because it is dead while on; the Midra cut as a GCtba move in two steps, which only lands if the bar is seen to travel; the Midra's silent refusal of an input with no signal, which is why a select is read back; and the PDEV and DEV model maps. openRCS found all of it on a real NeXtage 16 and Pulse²; autoplayer's drivers have run against the simulator only.
 
 ## Third-party code this project uses
 
@@ -76,7 +76,7 @@ The OSC command and feedback vocabulary, the HyperDeck emulation and the map of 
 
 ### Bitfocus Companion module imimot-mitti 3.10.0
 
-Read as the reference OSC client and feedback parser for docs/MITTI.md. automitti's liveness check is Companion's scheme: /mitti/ping every 2 s, online while a /mitti/pong has come back within the last 4 s.
+Read as the reference OSC client and feedback parser for docs/MITTI.md. autoplayer's liveness check is Companion's scheme: /mitti/ping every 2 s, online while a /mitti/pong has come back within the last 4 s.
 
 ### QLab — Figure 53
 

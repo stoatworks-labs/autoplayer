@@ -76,7 +76,7 @@ export class MittiPlayer extends EventEmitter {
     } catch (err) {
       this.osc.stop();
       this.error = err.code === 'EADDRINUSE'
-        ? `UDP ${this.s.feedbackPort} is already in use — another device here, another automitti, or Companion on this machine?`
+        ? `UDP ${this.s.feedbackPort} is already in use — another device here, another autoplayer, or Companion on this machine?`
         : err.message;
       this.log(`Mitti feedback: ${this.error}`);
     }
@@ -118,7 +118,7 @@ export class MittiPlayer extends EventEmitter {
   bonjour() {
     if (!this.s.advertise) return [];
     const port = this.osc.listenPort || this.s.feedbackPort;
-    return [{ key: 'osc', name: `automitti-${port}`, type: 'osc', protocol: 'udp', port }];
+    return [{ key: 'osc', name: `autoplayer-${port}`, type: 'osc', protocol: 'udp', port }];
   }
 
   /* ------------------------------------------------------------ reading */

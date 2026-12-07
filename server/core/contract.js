@@ -115,7 +115,7 @@ const ID = /^[a-z][a-z0-9-]{0,31}$/;
 export function checkDescriptor(d, expectKind) {
   const bad = [];
   if (!d || typeof d !== 'object') return ['index.js does not default-export a descriptor object'];
-  if (d.api !== API_VERSION) bad.push(`api is ${JSON.stringify(d.api)}, this automitti speaks ${API_VERSION}`);
+  if (d.api !== API_VERSION) bad.push(`api is ${JSON.stringify(d.api)}, this autoplayer speaks ${API_VERSION}`);
   if (!KINDS.includes(d.kind)) bad.push(`kind must be one of ${KINDS.join(', ')}`);
   if (expectKind && d.kind !== expectKind) bad.push(`is a ${d.kind} driver in the ${expectKind}s folder`);
   if (!ID.test(String(d.id ?? ''))) bad.push('id must be lower-case letters, digits and dashes');

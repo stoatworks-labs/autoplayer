@@ -1,9 +1,9 @@
 /*
- * The driver contract, held against every driver automitti can find — the
- * built-in ones, and any in AUTOMITTI_DRIVERS (a folder laid out like
+ * The driver contract, held against every driver autoplayer can find — the
+ * built-in ones, and any in AUTOPLAYER_DRIVERS (a folder laid out like
  * drivers/), which is how a community driver runs the same suite:
  *
- *   AUTOMITTI_DRIVERS=~/my-drivers npm test
+ *   AUTOPLAYER_DRIVERS=~/my-drivers npm test
  *
  * A driver with a `testRig` (a simulator of its device) is also driven:
  * switchers connect, list inputs, take a preview and a cut; players come
@@ -22,7 +22,7 @@ async function until(fn, ms = 4000) {
   return false;
 }
 
-const roots = [BUILTIN, ...(process.env.AUTOMITTI_DRIVERS ? [process.env.AUTOMITTI_DRIVERS] : [])];
+const roots = [BUILTIN, ...(process.env.AUTOPLAYER_DRIVERS ? [process.env.AUTOPLAYER_DRIVERS] : [])];
 const registry = await Registry.load(roots);
 
 test('every driver folder loads and passes the contract', () => {

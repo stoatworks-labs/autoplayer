@@ -9,13 +9,29 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+const defaultDataDir = (name) => (process.platform === 'darwin'
+  ? path.join(os.homedir(), 'Library', 'Application Support', name)
+  : path.join(os.homedir(), `.${name}`));
+
 export function dataDir(argv = process.argv, env = process.env) {
   const i = argv.indexOf('--data');
   if (i >= 0 && argv[i + 1]) return path.resolve(argv[i + 1]);
-  if (env.AUTOMITTI_DATA) return path.resolve(env.AUTOMITTI_DATA);
-  return process.platform === 'darwin'
-    ? path.join(os.homedir(), 'Library', 'Application Support', 'automitti')
-    : path.join(os.homedir(), '.automitti');
+  /* AUTOMITTI_DATA: the name before the rename, still honoured. */
+  const fromEnv = env.AUTOPLAYER_DATA || env.AUTOMITTI_DATA;
+  if (fromEnv) return path.resolve(fromEnv);
+  return defaultDataDir('autoplayer');
+}
+
+/* This was automitti once, and its data folder was named for it. The first
+   start under the new name copies that folder across — settings and the
+   user's own drivers — and leaves the old one alone, so going back to an
+   older version still works. Only for the default folder: one named with
+   --data or the environment is used as it is. Returns the folder copied from. */
+export function adoptLegacyData(dir, { from = defaultDataDir('automitti'), standard = defaultDataDir('autoplayer') } = {}) {
+  if (path.resolve(dir) !== path.resolve(standard)) return null;
+  if (fs.existsSync(dir) || !fs.existsSync(from)) return null;
+  fs.cpSync(from, dir, { recursive: true });
+  return from;
 }
 
 const int = (v, lo, hi, fallback) => {
@@ -167,7 +183,7 @@ export function normalise(raw = {}) {
     },
     atem: {
       enabled: bool(atem.enabled, false),
-      name: str(atem.name) || 'automitti',
+      name: str(atem.name) || 'autoplayer',
       port: int(atem.port, 1, 65535, 9910),
       advertise: bool(atem.advertise, true),
       /* The emulated ATEM's identity (Bonjour `unique id`), which is how Mitti
@@ -199,12 +215,14 @@ export class ConfigStore {
   constructor(dir) {
     this.dir = dir;
     this.file = path.join(dir, 'config.json');
-    this.value = normalise(this.#read());
+    const raw = this.#read();
+    this.value = normalise(raw);
     if (!this.value.atem.uniqueId) {
       /* First run, or a v0.1.0 file: take the id v0.1.0 would have announced on
          this machine today, so a Mitti already paired with it keeps its pairing,
          and keep it from now on whatever the machine is called. */
-      this.value.atem.uniqueId = legacyAtemId(this.value.atem.name);
+      /* v0.1.0's default name was automitti, so a file without a name hashed that. */
+      this.value.atem.uniqueId = legacyAtemId(str(raw?.atem?.name) || 'automitti');
       try { this.set(this.value); } catch { /* read-only data dir: stays in memory */ }
     }
   }

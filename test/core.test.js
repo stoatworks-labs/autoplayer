@@ -163,7 +163,7 @@ test('the emulated ATEM id is created once and kept, whatever the host is called
   const fs = await import('node:fs');
   const os = await import('node:os');
   const path = await import('node:path');
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'automitti-cfg-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'autoplayer-cfg-'));
   try {
     /* A v0.1.0 file has no id: it gets the one v0.1.0 announced here, so Mitti's pairing survives. */
     fs.writeFileSync(path.join(dir, 'config.json'), JSON.stringify({ atem: { enabled: true, name: 'automitti' } }));
@@ -199,4 +199,35 @@ test('feedback from this machine by its LAN address counts as Mitti on 127.0.0.1
   sock.close();
   link.stop();
   assert.deepEqual(seen, ['/mitti/currentCueName']);
+});
+
+test('the first start as autoplayer copies the automitti data folder, once, and leaves it alone', async () => {
+  const { adoptLegacyData, dataDir } = await import('../server/config.js');
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'autoplayer-adopt-'));
+  const from = path.join(root, 'automitti');
+  const to = path.join(root, 'autoplayer');
+  try {
+    fs.mkdirSync(path.join(from, 'drivers', 'players', 'mine'), { recursive: true });
+    fs.writeFileSync(path.join(from, 'config.json'), '{"httpPort":8711}');
+    fs.writeFileSync(path.join(from, 'drivers', 'players', 'mine', 'index.js'), 'export default {};');
+    /* A folder chosen with --data or the environment is nobody's default: nothing is copied into it. */
+    assert.equal(adoptLegacyData(path.join(root, 'elsewhere'), { from, standard: to }), null);
+    assert.equal(fs.existsSync(path.join(root, 'elsewhere')), false);
+    assert.equal(adoptLegacyData(to, { from, standard: to }), from);
+    assert.equal(fs.readFileSync(path.join(to, 'config.json'), 'utf8'), '{"httpPort":8711}');
+    assert.ok(fs.existsSync(path.join(to, 'drivers', 'players', 'mine', 'index.js')));
+    assert.ok(fs.existsSync(path.join(from, 'config.json')), 'the old folder stays');
+    /* Never a second time: what autoplayer has saved since must not be overwritten. */
+    fs.writeFileSync(path.join(to, 'config.json'), '{"httpPort":8712}');
+    assert.equal(adoptLegacyData(to, { from, standard: to }), null);
+    assert.equal(fs.readFileSync(path.join(to, 'config.json'), 'utf8'), '{"httpPort":8712}');
+    /* The old environment name still picks the folder. */
+    assert.equal(dataDir([], { AUTOMITTI_DATA: from }), from);
+    assert.equal(dataDir([], { AUTOPLAYER_DATA: to, AUTOMITTI_DATA: from }), to);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });

@@ -6,7 +6,7 @@
  *   node drivers/players/mitti/sim.mjs --feedback 127.0.0.1:51010
  *   … --osc 51000 --hyperdeck 9993 --host 127.0.0.1
  *
- * What automitti's tests run against and what to point it at without Mitti.
+ * What autoplayer's tests run against and what to point it at without Mitti.
  * The vocabulary is the one read out of Mitti 2.8.18's binary (docs/MITTI.md);
  * the timing (feedback every 100 ms while playing) is a guess, not a
  * measurement. It is an emulation, not proof that Mitti agrees. Two HyperDeck

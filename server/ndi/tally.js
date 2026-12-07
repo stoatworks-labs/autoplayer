@@ -3,7 +3,7 @@
  *
  * For a player that follows NDI tally. With "NDI" chosen as its integration, Mitti plays when a receiver of its NDI
  * output reports that output as on program (IMTNDIKit reads
- * NDIlib_send_get_tally). automitti becomes that receiver: it connects to
+ * NDIlib_send_get_tally). autoplayer becomes that receiver: it connects to
  * Mitti's NDI source with METADATA-ONLY bandwidth — no video crosses the
  * network — and sets the tally from the real switcher: on program while
  * Mitti's switcher input is on air, on preview while it is in preview.
@@ -204,7 +204,7 @@ export class NdiTally extends EventEmitter {
         color_format: COLOR_FASTEST,
         bandwidth: METADATA_ONLY,
         allow_video_fields: true,
-        p_ndi_recv_name: 'automitti tally',
+        p_ndi_recv_name: 'autoplayer tally',
       });
       if (!this.recv) { this.error = `NDI refused a receiver for ${hit.name}`; this.emit('change'); return; }
       this.connectedTo = hit.name;

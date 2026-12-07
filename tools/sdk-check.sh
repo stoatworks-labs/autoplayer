@@ -9,12 +9,12 @@
 # 2. tools/sdk/tallytest: per-input tally callbacks, then SetPreviewInput(3) +
 #    PerformCut and SetPreviewInput(4) + PerformAutoTransition — exactly what
 #    Mitti's "cut/auto to input" does. These TAKES REACH THE REAL SWITCHER behind
-#    automitti: only run it against a simulator or a switcher you may cut.
+#    autoplayer: only run it against a simulator or a switcher you may cut.
 set -euo pipefail
 ADDR="${1:-127.0.0.1}"
 SDK="/Applications/Blackmagic ATEM Switchers/Developer SDK/Mac OS X"
 [ -d "$SDK" ] || { echo "ATEM Switchers Developer SDK not found at $SDK" >&2; exit 1; }
-OUT="${TMPDIR:-/tmp}/automitti-sdk"
+OUT="${TMPDIR:-/tmp}/autoplayer-sdk"
 mkdir -p "$OUT"
 
 echo "== DeviceInfo $ADDR"

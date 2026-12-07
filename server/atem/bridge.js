@@ -102,7 +102,7 @@ export class AtemBridge extends EventEmitter {
     const c = this.config().atem;
     const txt = {
       txtvers: '1',
-      name: 'automitti',
+      name: 'autoplayer',
       'device name': c.name,
       class: 'AtemSwitcher',
       'unique id': this.uniqueId(),

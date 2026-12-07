@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * automitti — the server the tray app runs.
+ * autoplayer — the server the tray app runs.
  *
  *   node server/index.js [--data <dir>] [--port <http port>]
  *
@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
-import { ConfigStore, dataDir } from './config.js';
+import { ConfigStore, dataDir, adoptLegacyData } from './config.js';
 import { Registry, BUILTIN } from './core/registry.js';
 import { Switcher } from './core/switcher.js';
 import { Devices } from './devices.js';
@@ -41,13 +41,19 @@ function log(msg) {
 }
 
 const DATA = dataDir();
+try {
+  const from = adoptLegacyData(DATA);
+  if (from) console.log(`settings copied from ${from}, from when this was automitti`);
+} catch (e) {
+  console.log(`could not copy the automitti settings: ${e.message}`);
+}
 const store = new ConfigStore(DATA);
 /* Built-in drivers, then the user's, which may add or replace. */
 const registry = await Registry.load([BUILTIN, path.join(DATA, 'drivers')], { log: (m) => console.log(m) });
-/* The tray app injects AUTOMITTI_PORT/HOST; a command line may say --port. Either beats the settings file. */
+/* The tray app injects AUTOPLAYER_PORT/HOST; a command line may say --port. Either beats the settings file. */
 const argPort = process.argv.includes('--port') ? Number(process.argv[process.argv.indexOf('--port') + 1])
-  : (Number(process.env.AUTOMITTI_PORT) || null);
-const argHost = process.env.AUTOMITTI_HOST || null;
+  : (Number(process.env.AUTOPLAYER_PORT) || null);
+const argHost = process.env.AUTOPLAYER_HOST || null;
 const config = () => store.get();
 
 const switcher = new Switcher({ config, registry, log });
@@ -244,7 +250,7 @@ async function main() {
     server.listen(port, argHost || config().httpBind, resolve);
   });
   const players = devices.list().map((d) => `${d.name} (${d.player.snapshot().label})`).join(', ');
-  log(`automitti ${VERSION}${STAGE ? ` (${STAGE})` : ''} on http://localhost:${port}/ (display: /display) — ${players}; switcher ${switcher.snapshot().label}`);
+  log(`autoplayer ${VERSION}${STAGE ? ` (${STAGE})` : ''} on http://localhost:${port}/ (display: /display) — ${players}; switcher ${switcher.snapshot().label}`);
   for (const p of registry.problems) log(`driver not loaded: ${p.path}: ${p.problems.join('; ')}`);
 }
 

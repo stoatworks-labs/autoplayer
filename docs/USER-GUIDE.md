@@ -1,12 +1,12 @@
-# automitti user guide
+# autoplayer user guide
 
-**automitti is a menu-bar app that puts Mitti on a switcher Mitti doesn't know about**, so a
+**autoplayer is a menu-bar app that puts Mitti on a switcher Mitti doesn't know about**, so a
 Roland V-160HD, an Analog Way Pulse 4K or Midra 4K, an older Analog Way Midra or a LiveCore can
 drive it the way an ATEM does. It does the same for QLab 5.
 
 Mitti already follows a Blackmagic ATEM: it rolls when the switcher takes it to air, does
 something you chose when it's taken off, and can make the switcher take at the end of a clip.
-automitti gives it that same behaviour on the switchers above. It also sends Mitti's one OSC
+autoplayer gives it that same behaviour on the switchers above. It also sends Mitti's one OSC
 feedback stream to as many places as you list, and serves a full-screen clip clock to any
 browser.
 
@@ -38,9 +38,9 @@ browser.
 - One of the switchers below, on the same network. With none, the **Manual / HTTP** switcher
   lets you set the tally from the page or from Companion.
 - For NDI tally only: the NDI runtime, which comes with [NDI Tools](https://ndi.video/tools).
-  automitti doesn't bundle it.
+  autoplayer doesn't bundle it.
 
-| Switcher | How automitti talks to it |
+| Switcher | How autoplayer talks to it |
 |---|---|
 | Roland V-160HD | LAN control, TCP 8023, with the unit's network password |
 | Analog Way Pulse 4K / Midra 4K (QuickVu, Pulse, Eikos, QuickMatrix) | AWJ, TCP 10606 |
@@ -50,14 +50,14 @@ browser.
 
 ## Install and start it
 
-1. Open the disk image and drag **automitti** to Applications.
+1. Open the disk image and drag **autoplayer** to Applications.
 2. Open it. It lives in the menu bar; its window has a **Network interface** and a **Port**
    (8710 unless you change it).
 3. Press **Start server**, then **Open**. The control page opens in your browser at
    `http://<this Mac>:8710/`, and any other machine on the network can open the same address.
 
 Everything else is set on that page and saved in
-`~/Library/Application Support/automitti/config.json`. You can change it from a browser on
+`~/Library/Application Support/autoplayer/config.json`. You can change it from a browser on
 another machine mid-show without restarting anything. A settings file from v0.1.x is carried
 across as the first Mitti.
 
@@ -91,7 +91,7 @@ its status; once it's online its inputs appear on Home, with their names.
   over this protocol; 0 makes it a cut.
 - **Midra (Pulse², Eikos²…):** the frame has no input names, so type them in order. A Pulse²
   takes **one** control session, so close RCS2 or openRCS first. A Midra refuses an input with
-  no signal, and automitti tells you when it does.
+  no signal, and autoplayer tells you when it does.
 - **Manual / HTTP:** set the number of inputs. Program and preview come from the page or from
   `POST /api/switcher` with `{"action": "program" | "preview" | "cut" | "auto", "input": n}`,
   which Companion's HTTP action can send.
@@ -112,35 +112,35 @@ Open the Mitti's tab and fill in **This Mitti**:
 
 Then, in Mitti:
 
-- **Preferences → OSC:** set *Feedback To* to automitti and the feedback port above. On the same
+- **Preferences → OSC:** set *Feedback To* to autoplayer and the feedback port above. On the same
   Mac, choose **Custom, `127.0.0.1`, port 51010**. Mitti saves an entry picked from its Bonjour
-  list (`automitti-51010`) as a bare IP address, so after the Mac changes network Mitti keeps
-  sending to the old one and automitti shows it offline.
+  list (`autoplayer-51010`) as a bare IP address, so after the Mac changes network Mitti keeps
+  sending to the old one and autoplayer shows it offline.
 - **HyperDeck control on**, for the clip durations.
 
 ## 3. Choose how Mitti follows the switcher
 
 Pick **one** of these per Mitti. Two at once both act on every take.
 
-| Way | In Mitti | In automitti |
+| Way | In Mitti | In autoplayer |
 |---|---|---|
-| **ATEM** (the most complete) | Integrations → ATEM → *automitti*, and the input it is on | **Switcher & show → Emulate an ATEM** |
+| **ATEM** (the most complete) | Integrations → ATEM → *autoplayer*, and the input it is on | **Switcher & show → Emulate an ATEM** |
 | **NDI tally** | Integrations → NDI | the Mitti's tab → **Send NDI tally to this Mitti**, and its NDI source |
 | **Rules over OSC** | OSC on (it already is, for feedback) | the Mitti's tab → **Enable rules**, *Send over* OSC |
 | **Rules over HyperDeck** | HyperDeck control on | **Enable rules**, *Send over* HyperDeck |
 
-**ATEM.** automitti answers on the network as an ATEM whose inputs, names, program, preview and
+**ATEM.** autoplayer answers on the network as an ATEM whose inputs, names, program, preview and
 tally are the real switcher's. Mitti finds it over Bonjour. Every option Mitti has for an ATEM
 then works unchanged, and when Mitti's Pause at End asks for a CUT or an AUTO, the real switcher
 does it. Every Mitti can use the one emulated ATEM at once, just as several can share a real
 one. It uses UDP 9910, one per machine, so don't run it where ATEM Software Control is connected
 to a real ATEM.
 
-**NDI tally.** automitti joins the Mitti's NDI output as a metadata-only receiver (no video
+**NDI tally.** autoplayer joins the Mitti's NDI output as a metadata-only receiver (no video
 crosses the network) and reports it on program while its input is on air. **Find NDI sources**
 fills in the list.
 
-**Rules.** automitti runs Mitti's ATEM behaviour from its own side:
+**Rules.** autoplayer runs Mitti's ATEM behaviour from its own side:
 
 | Setting | Choices |
 |---|---|
@@ -157,7 +157,7 @@ its own tab, switcher input, feedback port, relay list, NDI tally and rules, and
 different one of the ways above. All of them share the one switcher and the one emulated ATEM.
 
 - A new Mitti gets the next free feedback port (51011, 51012…) and shows up in Mitti's
-  *Feedback To* list as `automitti-51011`. Two Mittis set to the same port are flagged on both.
+  *Feedback To* list as `autoplayer-51011`. Two Mittis set to the same port are flagged on both.
 - Remove a Mitti from the foot of its tab.
 - Over HTTP, `POST /api/player` takes `"device"`: the Mitti's id (from its tab's address,
   `#/device/<id>`) or its name. Without it, the request goes to the first Mitti.
@@ -173,7 +173,7 @@ integration, so the **rules are what roll it**, and you'll need to turn on **Ena
 *Play* GOes the cue list, or resumes a clip that was paused; *Cue ends* takes the switcher off
 it; *Taken off air* can pause or stop it.
 
-- **QLab address** and **QLab OSC port** (53000). automitti uses OSC over TCP.
+- **QLab address** and **QLab OSC port** (53000). autoplayer uses OSC over TCP.
 - **OSC passcode.** A new QLab 5 workspace makes up a 4-digit passcode and gives connections
   without one no access. Copy it from *Workspace Settings → Network → OSC Access*; it needs
   **Control** for the rules to work.
@@ -183,7 +183,7 @@ it; *Taken off air* can pause or stop it.
   two videos are skipped, and the clip display's *Next* is the next video.
 
 QLab answers nothing while no workspace is open, and the tab says so until one opens. A wrong
-passcode locks you out for a few seconds, so automitti tries once and then waits 30 s.
+passcode locks you out for a few seconds, so autoplayer tries once and then waits 30 s.
 
 This is new in v0.2.0, and checked on a real **QLab 5.5.10 with Wait cues only**: joining, play,
 pause, resume, stop and rewind, a clip running out, and a take onto QLab's input GOing the cue
@@ -221,9 +221,9 @@ address for frames on one screen only.
 - **The V-160HD won't connect.** Close RCS: the unit takes one LAN client.
 - **A Pulse² won't connect.** Close RCS2 or openRCS: it takes one control session.
 - **Mitti acts on every take twice.** It has two ways on at once, such as its own ATEM
-  integration and automitti's rules. Pick one.
+  integration and autoplayer's rules. Pick one.
 - **"UDP 9910 is in use."** ATEM software or another emulator on this Mac holds the ATEM port,
-  and there's one per machine. Close it, or run automitti on another Mac.
+  and there's one per machine. Close it, or run autoplayer on another Mac.
 
 Protocol research, the driver contract and how to add your own switcher or player are in the
 [README](https://github.com/stoatworks-labs/automitti#readme) and the other files in

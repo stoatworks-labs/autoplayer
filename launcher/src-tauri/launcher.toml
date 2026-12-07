@@ -1,6 +1,6 @@
-# automitti desktop app config.
+# autoplayer desktop app config.
 #
-# automitti is a small Node program with no build step, so the bundle carries a
+# autoplayer is a small Node program with no build step, so the bundle carries a
 # Node runtime and a copy of the repo's server/ and web/ trees plus its three
 # runtime dependencies (ws, bonjour-service, koffi — koffi's native addon only
 # for the target platform). {resource} = the .app resource dir.
@@ -11,9 +11,9 @@
 # browser on another machine mid-show without restarting anything.
 
 [app]
-name = "automitti"
+name = "autoplayer"
 command = "{resource}/node"
-args = ["{resource}/automitti-app/server/index.js"]
+args = ["{resource}/autoplayer-app/server/index.js"]
 url = "http://{host}:{port}/"
 default_port = 8710
 # cwd omitted -> runs from the writable app-config dir.
@@ -22,8 +22,8 @@ default_port = 8710
 mode = "env"
 
 [inject.env]
-AUTOMITTI_PORT = "{port}"
-AUTOMITTI_HOST = "{host}"
+AUTOPLAYER_PORT = "{port}"
+AUTOPLAYER_HOST = "{host}"
 
 [app.theme]
 bg = "#0e1014"

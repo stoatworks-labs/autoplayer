@@ -1,7 +1,7 @@
 # Writing a driver
 
-automitti connects two things: a **switcher**, which knows what is on air, and a **player**,
-which plays the clips. Both are drivers. The rest of automitti never talks to a switcher or a
+autoplayer connects two things: a **switcher**, which knows what is on air, and a **player**,
+which plays the clips. Both are drivers. The rest of autoplayer never talks to a switcher or a
 player directly: the emulated ATEM, NDI tally, the rules, the clip display and the settings
 page all talk to the driver. So a new driver gets all of that without any change elsewhere.
 
@@ -13,16 +13,16 @@ This page is the prose version of it.
 ```
 drivers/switchers/<id>/index.js     built in, shipped with the app
 drivers/players/<id>/index.js
-<data>/drivers/switchers/<id>/index.js     yours: <data> is ~/Library/Application Support/automitti
-<data>/drivers/players/<id>/index.js       on a Mac, ~/.automitti elsewhere
+<data>/drivers/switchers/<id>/index.js     yours: <data> is ~/Library/Application Support/autoplayer
+<data>/drivers/players/<id>/index.js       on a Mac, ~/.autoplayer elsewhere
 ```
 
-automitti loads them at start.
+autoplayer loads them at start.
 - **Same id as a built-in:** yours replaces it, which is how you try a fix before it's released.
 - **Won't load, or fails the contract:** it's left out, and the reason is shown under the
   Switcher settings and logged. One broken folder never stops the app.
 
-> A driver is code. It runs inside automitti with automitti's access to your network and disk.
+> A driver is code. It runs inside autoplayer with autoplayer's access to your network and disk.
 > Only install drivers you trust.
 
 ## The descriptor
@@ -200,12 +200,12 @@ async testRig() {
   to send feedback to wherever the driver is listening.
 
 A rig may return `null` when it can't run here. The Midra's rig is Analog Way's own simulator,
-enabled with `AUTOMITTI_MIDRA_SIM=host:port`.
+enabled with `AUTOPLAYER_MIDRA_SIM=host:port`.
 
 To run the suite against your own drivers, lay them out like `drivers/`, then:
 
 ```bash
-AUTOMITTI_DRIVERS=~/my-drivers npm test
+AUTOPLAYER_DRIVERS=~/my-drivers npm test
 ```
 
 ## A skeleton
@@ -245,4 +245,4 @@ export default {
 };
 ```
 
-Restart automitti and it appears in the Switcher menu, with (added) beside its name.
+Restart autoplayer and it appears in the Switcher menu, with (added) beside its name.

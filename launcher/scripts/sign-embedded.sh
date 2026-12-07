@@ -27,7 +27,7 @@ codesign --force --timestamp --options runtime \
   --sign "$IDENTITY" "$NODE_BIN"
 codesign --verify --strict --verbose=2 "$NODE_BIN"
 
-APP="$HERE/src-tauri/automitti-app"
+APP="$HERE/src-tauri/autoplayer-app"
 while IFS= read -r -d '' addon; do
   echo "sign-embedded: signing ${addon#$HERE/}"
   codesign --force --timestamp --options runtime --sign "$IDENTITY" "$addon"

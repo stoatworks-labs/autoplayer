@@ -1,4 +1,4 @@
-# automitti (preview)
+# autoplayer (preview)
 
 > **AI-assisted project.** This codebase was created with [Claude](https://claude.com/claude-code)
 > (Anthropic), directed and reviewed by a human author. It's run against a real Mitti
@@ -25,6 +25,11 @@ SmartMatriX Ultra), and lets them drive Mitti the way an ATEM does. It also:
   QLab's input GOes its cue list, the end of a video cue can take it off again, and the clip
   display counts the running video down.
 
+It was called **automitti** until QLab joined Mitti as a player. Settings from automitti are
+copied across the first time autoplayer starts, and the old folder is left as it was. An
+emulated ATEM that was already set up keeps the name *automitti* until you change it, so Mitti
+still finds it.
+
 The [project page](https://stoatworks-labs.com/software/automitti/) has the downloads and the [user guide](https://stoatworks-labs.com/software/automitti/guide/).
 
 ![The clip display: current clip, big countdown, elapsed, remaining, TRT, and the next clip with its TRT](docs/hero.png)
@@ -33,7 +38,7 @@ The [project page](https://stoatworks-labs.com/software/automitti/) has the down
 under 30 s and red under 10 s, and the ON AIR chip is the switcher's tally for Mitti's input.*
 
 ```
-                        ┌──────────────── automitti ────────────────┐
+                        ┌──────────────── autoplayer ────────────────┐
  V-160HD  ◀─ TCP 8023 ─▶│ switcher driver ─┬─▶ emulated ATEM (UDP 9910) ◀──── Mitti's ATEM integration
  Pulse 4K ◀─ AWJ 10606 ▶│   (tally, takes) ├─▶ NDI tally receiver ─────────▶ Mitti's NDI integration
  LiveCore ◀─ TCP 10500 ▶│                  │
@@ -74,11 +79,11 @@ macOS builds are signed and notarised by Apple, so they open normally — no Gat
 Pick **one** per Mitti. They're alternatives, and running two at once makes both act on
 every take. With several Mittis, each can use a different one.
 
-| Mode | Mitti is set to | What automitti does |
+| Mode | Mitti is set to | What autoplayer does |
 |---|---|---|
-| **ATEM** | Integrations → ATEM → *automitti* | Emulates an ATEM whose inputs are the real switcher's inputs. Program, preview and tally follow the real switcher. When Mitti does "cut/auto to input" (Pause-at-End), the take happens on the real switcher. Every one of Mitti's own ATEM options works unchanged. |
+| **ATEM** | Integrations → ATEM → *autoplayer* | Emulates an ATEM whose inputs are the real switcher's inputs. Program, preview and tally follow the real switcher. When Mitti does "cut/auto to input" (Pause-at-End), the take happens on the real switcher. Every one of Mitti's own ATEM options works unchanged. |
 | **NDI** | Integrations → NDI | Joins Mitti's NDI output as a *metadata-only* receiver (no video crosses the network), and reports it on program or preview from the real switcher's tally. |
-| **OSC rules** | nothing (OSC on) | automitti runs Mitti's ATEM behaviour from its own side: play on program; on preview, rewind; taken off, pause / rewind / load next; cue ends, CUT / AUTO, optionally *n* seconds early. |
+| **OSC rules** | nothing (OSC on) | autoplayer runs Mitti's ATEM behaviour from its own side: play on program; on preview, rewind; taken off, pause / rewind / load next; cue ends, CUT / AUTO, optionally *n* seconds early. |
 | **HyperDeck rules** | HyperDeck control on | The same rules, sent over Mitti's HyperDeck emulation. |
 
 "On air" includes transitions. On a layer switcher (Pulse 4K) an input is on program while it
@@ -91,7 +96,7 @@ count**, so a clip rolls as the mix starts, not after it.
 
 ## Several Mittis
 
-Each Mitti is a **device** in automitti. Add one with **+ Add Mitti** in the tab bar; each
+Each Mitti is a **device** in autoplayer. Add one with **+ Add Mitti** in the tab bar; each
 gets a tab of its own. All of them share the one switcher and the one emulated ATEM.
 
 - **Home** shows every Mitti together: its clip, countdown, next clip, tally, which input it's
@@ -103,11 +108,11 @@ gets a tab of its own. All of them share the one switcher and the one emulated A
   colours, which every Mitti shares.
 
 Each Mitti needs its **own feedback port**. A new one gets the next port after the highest
-in use (51010, 51011…), and shows up in Mitti's *Feedback To* list as `automitti-51011`. Two
+in use (51010, 51011…), and shows up in Mitti's *Feedback To* list as `autoplayer-51011`. Two
 Mittis set to the same port are flagged on both their cards.
 
 **Every Mitti can use the one emulated ATEM** at the same time, just as several Mittis can
-share a real ATEM. In each Mitti, choose *automitti* under ATEM and pick the input that
+share a real ATEM. In each Mitti, choose *autoplayer* under ATEM and pick the input that
 Mitti's on.
 
 **Over HTTP**, `POST /api/player` takes `"device"`: a Mitti's id (from its tab's address,
@@ -119,9 +124,9 @@ Settings from v0.1.x carry across as the first device, named after the old clip 
 ## QLab
 
 A device's **Player** can be QLab instead of Mitti. QLab has no ATEM or NDI integration of its
-own, so automitti drives it with the **rules**: turn them on, and *Play* GOes the cue list (or
+own, so autoplayer drives it with the **rules**: turn them on, and *Play* GOes the cue list (or
 resumes a clip that was paused), *Cue ends* takes the switcher off it, and *Taken off air* can
-pause or stop it. automitti talks to it over OSC on TCP 53000.
+pause or stop it. autoplayer talks to it over OSC on TCP 53000.
 
 - **The passcode.** QLab 5 gives every new workspace a 4-digit OSC passcode, and connections
   without one get no access at all. Copy it from *Workspace Settings → Network → OSC
@@ -149,8 +154,8 @@ dictionary doesn't mention, is in [docs/QLAB.md](docs/QLAB.md).
 
 ## OSC feedback to several destinations
 
-Mitti sends feedback to one address only. Set it to automitti (it shows up in Mitti's
-*Feedback To* list as `automitti-51010` over Bonjour). automitti re-sends **every packet,
+Mitti sends feedback to one address only. Set it to autoplayer (it shows up in Mitti's
+*Feedback To* list as `autoplayer-51010` over Bonjour). autoplayer re-sends **every packet,
 byte for byte**, to each destination you list: Companion's Mitti module on 51001, a Stream
 Deck, a second machine. Only packets from the configured Mitti are relayed. Each Mitti has
 its own list.
@@ -161,7 +166,7 @@ its own list.
 `device` it shows the first Mitti. Each Mitti's card and tab link to its own.
 
 - current clip name, big remaining time, elapsed, TRT and a progress bar;
-- next clip name and **its** TRT, which Mitti's OSC feedback doesn't carry. automitti reads
+- next clip name and **its** TRT, which Mitti's OSC feedback doesn't carry. autoplayer reads
   clip durations from Mitti's HyperDeck emulation and remembers each cue's TRT once it's
   been current;
 - an on-air / preview chip from the switcher's tally, amber and red countdown thresholds, and
@@ -172,7 +177,7 @@ Between feedback packets the clock runs locally, so it counts smoothly.
 ## Running it
 
 - **Tray app:** download it from Releases, press **Start server**, and open the page.
-  Settings live in `~/Library/Application Support/automitti/config.json`. The
+  Settings live in `~/Library/Application Support/autoplayer/config.json`. The
   [user guide](docs/USER-GUIDE.md) walks through setting it up for a show.
 - **From a checkout:** `npm install && npm start`, then open <http://localhost:8710/>.
 - **Without Mitti or a switcher:** `npm run sim` is a Mitti (OSC + HyperDeck),
@@ -184,41 +189,41 @@ Between feedback packets the clock runs locally, so it counts smoothly.
 ## Adding a switcher or a player
 
 Every switcher, and every player (Mitti, QLab), is a **driver**: a folder with an `index.js` that describes
-it (name, settings, how to create it) and code that speaks its protocol. The rest of automitti
+it (name, settings, how to create it) and code that speaks its protocol. The rest of autoplayer
 (the emulated ATEM, NDI tally, the rules, the clip display, the settings page) only ever talks to
 "the switcher" and "the player", so a new driver gets all of it without any change elsewhere.
 
 - Built-in drivers are in [`drivers/`](drivers/): `switchers/v160hd`, `switchers/midra`,
   `switchers/livecore`, `switchers/midra-classic`, `switchers/manual`, `players/mitti` and
   `players/qlab`.
-- Your own go in `drivers/switchers/<id>/` or `drivers/players/<id>/` inside automitti's data
-  folder (`~/Library/Application Support/automitti/` on a Mac). automitti picks them up at start,
+- Your own go in `drivers/switchers/<id>/` or `drivers/players/<id>/` inside autoplayer's data
+  folder (`~/Library/Application Support/autoplayer/` on a Mac). autoplayer picks them up at start,
   and one with a built-in's id replaces it.
 - `npm test` holds every driver to the contract, and runs it against its simulator if it has one.
-  `AUTOMITTI_DRIVERS=<folder> npm test` does the same for yours.
+  `AUTOPLAYER_DRIVERS=<folder> npm test` does the same for yours.
 
 [docs/DRIVERS.md](docs/DRIVERS.md) has the contract, a skeleton to copy, and how the QLab driver
-maps a cue stack onto a player. A driver is code that runs with automitti's access to your
+maps a cue stack onto a player. A driver is code that runs with autoplayer's access to your
 network, so only install ones you trust.
 
 ## Traps worth knowing
 
 - **Mitti connects to the first IPv4 address Bonjour gives it.** On a machine with ZeroTier
   or Tailscale that's often the VPN. Set *Network → Announce on address* to the show
-  network's address. If that address disappears (the Mac moves network), automitti falls back
+  network's address. If that address disappears (the Mac moves network), autoplayer falls back
   to announcing on every interface and says so, and re-announces whenever the Mac's addresses
   change.
 - **Mitti saves the feedback target it picks from its Bonjour list as a bare IP address.**
-  Pick *automitti-51010* in Mitti's *Feedback To* list, move the Mac to another network, and
-  Mitti carries on sending feedback to the old address, so automitti shows it offline. When Mitti
-  and automitti are on the same Mac, set *Feedback To* to Custom, `127.0.0.1`, port `51010`;
+  Pick *autoplayer-51010* in Mitti's *Feedback To* list, move the Mac to another network, and
+  Mitti carries on sending feedback to the old address, so autoplayer shows it offline. When Mitti
+  and autoplayer are on the same Mac, set *Feedback To* to Custom, `127.0.0.1`, port `51010`;
   otherwise pick the entry again after a network change.
 - **The emulated ATEM keeps one identity.** Mitti remembers an ATEM by its unique id, which
-  automitti now stores in its settings (`atem.uniqueId`). In v0.1.0 it came from the Mac's host
+  autoplayer now stores in its settings (`atem.uniqueId`). In v0.1.0 it came from the Mac's host
   name, so a Mac renamed by a network change looked like a new ATEM to Mitti and had to be chosen
   again.
 - **Mitti's HyperDeck emulation refuses CRLF.** A command ending in `\r\n` gets `103
-  unsupported` (only `device info` gets through), so automitti sends LF. Other HyperDeck
+  unsupported` (only `device info` gets through), so autoplayer sends LF. Other HyperDeck
   clients that send CRLF see nothing but errors from Mitti.
 - **Mitti sends time left as a negative timecode** (`-00:00:45:00`).
 - **ZeroTier owns TCP 9993**, which also happens to be the HyperDeck port. On a machine running ZeroTier,
@@ -227,13 +232,13 @@ network, so only install ones you trust.
   affected.
 - **UDP 9910 is one per machine.** Don't run the ATEM emulation on a machine where something
   else already holds it.
-- **NDI is loaded from the machine's own NDI runtime** (NDI Tools); automitti doesn't bundle
+- **NDI is loaded from the machine's own NDI runtime** (NDI Tools); autoplayer doesn't bundle
   it.
 - **QLab answers nothing while no workspace is open**, not even `/version`. The device says
   so, and joins the workspace as soon as one opens.
 - **One wrong QLab passcode locks you out for a while**: QLab refuses even the right one for
-  some seconds. automitti tries once, then waits 30 s, rather than make the lockout longer.
-- **QLab's UDP replies go to port 53001**, not back to the sender's port. automitti uses TCP,
+  some seconds. autoplayer tries once, then waits 30 s, rather than make the lockout longer.
+- **QLab's UDP replies go to port 53001**, not back to the sender's port. autoplayer uses TCP,
   so it doesn't compete with Companion's QLab module for 53001.
 
 ## What has been verified
@@ -245,7 +250,7 @@ On 2026-09-29, on my Mac:
   restarted, including from the packaged tray app. **An AUTO on the (simulated) V-160HD onto
   Mitti's input rolled Mitti through the emulated ATEM** as the transition began. The clip
   list with durations came over Mitti's HyperDeck emulation, and the display showed the
-  current and next TRTs correctly. automitti joined **Mitti's own NDI output** as a tally
+  current and next TRTs correctly. autoplayer joined **Mitti's own NDI output** as a tally
   receiver.
 - **Blackmagic's Switcher SDK 10.2.1** (the code Mitti's ATEM integration runs): the SDK's
   `DeviceInfo` sample accepts the emulated ATEM. Per-input tally callbacks, `SetPreviewInput`,
@@ -254,12 +259,12 @@ On 2026-09-29, on my Mac:
 - **NDI tally** from switcher takes, read back by an NDI SDK sender via `NDIlib_send_get_tally`,
   the same call Mitti uses.
 - **Midra 4K simulator 3.2.29:** tally through AUTO (on air as the take starts), CUT, and
-  preview select, and the driver's contract test (`AUTOMITTI_MIDRA_SIM`).
+  preview select, and the driver's contract test (`AUTOPLAYER_MIDRA_SIM`).
 - **Real Mitti 2.8.19 on the Midra 4K simulator (2026-09-30):** Mitti connected to the emulated
   ATEM, an AUTO on the Midra onto Mitti's input rolled the clip half a second in, mid-transition,
   and at the end of the clip Mitti's own *Pause at End → AUTO to Preview* came back through the
   emulated ATEM as "preview 1, AUTO", and the Midra took input 1 back to program. The whole
-  loop, with none of automitti's rules involved.
+  loop, with none of autoplayer's rules involved.
 - **Real Mitti 2.8.19's HyperDeck slot (2026-10-20), read-only, with an empty playlist:** Mitti
   never answers a bare `slot info`, so the HyperDeck link used to wait 3 s on every connect
   before its first transport state, and never got the disk. The link now asks
@@ -293,8 +298,8 @@ On 2026-09-29, on my Mac:
 - a Video cue playing in QLab (only its type was read), a pre-wait, a clip inside a Group, a
   QLab on another machine, or a show-sized QLab workspace;
 - two real Mittis at once, on any switcher, and two real Mittis on one emulated ATEM;
-- a real LiveCore or Midra with automitti. In particular: whether a LiveCore's T-bar sweep
-  looks right at the default 1 s; whether a Midra's take is seen as it starts (automitti's own
+- a real LiveCore or Midra with autoplayer. In particular: whether a LiveCore's T-bar sweep
+  looks right at the default 1 s; whether a Midra's take is seen as it starts (autoplayer's own
   takes are; one from the front panel is seen only if `GCtak` shows it); whether a Midra keeps a
   program select without a further commit; and which models besides the Pulse² report what;
 - a real V-160HD. It is written from Roland's documents and the Companion module, and its

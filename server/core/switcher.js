@@ -1,7 +1,7 @@
 /*
  * The host for whichever switcher driver is chosen. Knows no switcher by name.
  *
- * Everything else in automitti reads the one model this keeps:
+ * Everything else in autoplayer reads the one model this keeps:
  *
  *   inputs    [{ id, name, short }]
  *   program   id | null

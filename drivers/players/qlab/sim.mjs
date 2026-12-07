@@ -6,7 +6,7 @@
  *   node drivers/players/qlab/sim.mjs              listens on 127.0.0.1:53000, passcode 1234
  *   … --port 53010 --passcode 4321 --host 127.0.0.1
  *
- * What automitti's tests run against, and what to point it at without QLab.
+ * What autoplayer's tests run against, and what to point it at without QLab.
  * Each behaviour here was seen on a real QLab 5.5.10 (docs/QLAB.md):
  *   - /version and /workspaces get no answer at all while no workspace is open;
  *   - /connect answers "ok:view|edit|control" (the passcode's permissions),

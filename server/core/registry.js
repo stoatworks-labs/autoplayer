@@ -11,7 +11,7 @@
  * the contract is left out and listed in `problems`, never fatal: one broken
  * folder must not stop the app that the show depends on.
  *
- * ⚠️ A driver is code. It runs inside automitti with automitti's access to
+ * ⚠️ A driver is code. It runs inside autoplayer with autoplayer's access to
  * the network and the disk. Only install drivers you trust.
  */
 

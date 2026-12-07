@@ -1,5 +1,5 @@
 /*
- * Mitti's own ATEM/NDI behaviour, run from automitti's side through the player
+ * Mitti's own ATEM/NDI behaviour, run from autoplayer's side through the player
  * driver (over OSC or HyperDeck for Mitti) — for when the player is driven
  * directly instead of watching an emulated ATEM or NDI tally:
  *
@@ -13,7 +13,7 @@
  * on by accident rolls a clip the next time its input is cut to.
  *
  * Do not use it at the same time as Mitti's own ATEM or NDI trigger pointed
- * at automitti — both would act on every take.
+ * at autoplayer — both would act on every take.
  */
 
 import { EventEmitter } from 'node:events';

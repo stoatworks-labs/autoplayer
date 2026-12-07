@@ -16,13 +16,13 @@
     inherits Terminal's own permission. The app only fails once it is
     double-clicked, which is to say only for the people using it.
 
-    automitti talks to Mitti, a video switcher and NDI sources on the local network, and announces itself over Bonjour; without LAN access all of it fails silently.
+    autoplayer talks to Mitti or QLab, a video switcher and NDI sources on the local network, and announces itself over Bonjour; without LAN access all of it fails silently.
 
     Verify after a build with:
       plutil -p <app>.app/Contents/Info.plist | grep NSLocalNetwork
   -->
   <key>NSLocalNetworkUsageDescription</key>
-  <string>automitti talks to Mitti, your video switcher and NDI sources on the local network.</string>
+  <string>autoplayer talks to Mitti or QLab, your video switcher and NDI sources on the local network.</string>
   <key>NSBonjourServices</key>
   <array>
     <string>_osc._udp</string>

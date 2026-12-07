@@ -1,6 +1,6 @@
-# automitti — desktop app
+# autoplayer — desktop app
 
-A small menu-bar app for automitti: pick a network interface and port, start and stop the
+A small menu-bar app for autoplayer: pick a network interface and port, start and stop the
 server, and open it in a browser. It lives in the system tray.
 
 > **Self-contained.** The bundle embeds a Node runtime and the app itself, so nothing needs

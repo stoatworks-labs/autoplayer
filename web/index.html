@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>automitti</title>
+<title>autoplayer</title>
 <style>
   :root {
     --bg: #f4f5f7; --panel: #fff; --line: #dde0e6; --text: #15171c; --dim: #697080; --accent: #2f6fed;
@@ -109,7 +109,7 @@
 </head>
 <body>
 <div class="top">
-  <header><h1>automitti</h1><span class="dim" id="version"></span><span class="sp"></span><span class="conn" id="conn"></span></header>
+  <header><h1>autoplayer</h1><span class="dim" id="version"></span><span class="sp"></span><span class="conn" id="conn"></span></header>
   <nav class="tabs" id="tabs" role="tablist"></nav>
 </div>
 <main id="view"><p class="dim">Connecting…</p></main>
@@ -284,7 +284,7 @@ function updateDeviceCard(el, d) {
   else modes.push(`<span class="tag">Input ${d.input}${inputName(d.input) && inputName(d.input) !== String(d.input) ? ` · ${esc(inputName(d.input))}` : ''}</span>`);
   if (atemClientOf(d)) modes.push('<span class="tag ok" title="Its ATEM integration is connected to the emulated ATEM">ATEM</span>');
   if (c?.ndi.enabled) modes.push(`<span class="tag ${d.ndi.error ? 'bad' : d.ndi.connections ? 'ok' : 'warn'}" title="NDI tally">NDI</span>`);
-  if (c?.rules.enabled) modes.push(`<span class="tag ${d.rules.active ? 'ok' : 'warn'}" title="automitti's rules drive it">Rules</span>`);
+  if (c?.rules.enabled) modes.push(`<span class="tag ${d.rules.active ? 'ok' : 'warn'}" title="autoplayer's rules drive it">Rules</span>`);
   setHtml(F(el, 'modes'), modes.join(''));
 
   const info = [m.error, ...d.warnings].filter(Boolean);
@@ -453,7 +453,7 @@ function deviceForm(id) {
     <p class="help">${esc(pd?.description || '')}</p>
     <div class="fields" style="margin-top:10px">${driverFields(pd, c.player.settings?.[type], `player.settings.${type}`)}</div>
     <p class="help">${esc(pd?.help || '')}</p>
-    ${port && pd?.relay ? `<p class="help">Feedback is received on UDP <b>${port}</b>${type === 'mitti' && advertised ? `, announced as <b>automitti-${port}</b> in Mitti's <i>Feedback To</i> list` : ''}. Each Mitti needs its own port.</p>` : ''}
+    ${port && pd?.relay ? `<p class="help">Feedback is received on UDP <b>${port}</b>${type === 'mitti' && advertised ? `, announced as <b>autoplayer-${port}</b> in Mitti's <i>Feedback To</i> list` : ''}. Each Mitti needs its own port.</p>` : ''}
     ${ints.includes('atem') && status.config.atem.enabled ? `<p class="help">ATEM integration: in this Mitti choose “${esc(status.config.atem.name)}” and pick input <b>${esc(c.input || '?')}</b>. Every Mitti can use the one emulated ATEM.</p>` : ''}
   </fieldset>
 
@@ -466,7 +466,7 @@ function deviceForm(id) {
       <td><input name="destinations.${i}.port" type="number" min="1" max="65535" value="${d.port}"></td>
       <td><input name="destinations.${i}.enabled" type="checkbox" ${d.enabled ? 'checked' : ''}></td>
       <td><button type="button" class="danger" data-act="del-dest" data-i="${i}" title="Remove">✕</button></td></tr>`).join('')
-      || '<tr><td colspan="5" class="dim">None yet — the feedback only reaches automitti.</td></tr>'}</tbody></table>
+      || '<tr><td colspan="5" class="dim">None yet — the feedback only reaches autoplayer.</td></tr>'}</tbody></table>
     <div class="row" style="margin-top:8px"><button type="button" data-act="add-dest">Add destination</button></div>
     <p class="help">Every feedback packet this Mitti sends is re-sent, byte for byte, to each destination — a Companion Mitti instance (each listens on its own port: 51001, 51002…), a Stream Deck, another machine.</p>
   </fieldset>` : ''}
@@ -479,11 +479,11 @@ function deviceForm(id) {
     </div>
     <datalist id="ndiSources"></datalist>
     <div class="row" style="margin-top:8px"><button type="button" data-act="find-ndi">Find NDI sources</button><span class="dim" data-f="ndiFound"></span></div>
-    <p class="help">automitti joins this Mitti's NDI output as a metadata-only receiver (no video) and reports it on program while its switcher input is on air. In Mitti, set the integration to NDI.</p>
+    <p class="help">autoplayer joins this Mitti's NDI output as a metadata-only receiver (no video) and reports it on program while its switcher input is on air. In Mitti, set the integration to NDI.</p>
   </fieldset>` : ''}
 
   <fieldset>
-    <legend>Rules — automitti drives ${esc(c.name)} directly</legend>
+    <legend>Rules — autoplayer drives ${esc(c.name)} directly</legend>
     <div class="fields">
       <label class="check"><input type="checkbox" name="rules.enabled" ${c.rules.enabled ? 'checked' : ''}>Enable rules</label>
       <label>Send over<select name="rules.via">${options(via, c.rules.via)}</select></label>
@@ -493,7 +493,7 @@ function deviceForm(id) {
       <label>Cue ends<select name="rules.onEnd">${options([{ value: 'none', label: 'Do nothing' }, { value: 'cut', label: 'CUT' }, { value: 'auto', label: 'AUTO' }], c.rules.onEnd)}</select></label>
       <label>End lead (seconds early)<input name="rules.lead" type="number" step="0.1" min="0" max="60" value="${c.rules.lead}"></label>
     </div>
-    <p class="help">${ints.length ? 'The same choices Mitti offers for an ATEM, run from here — for when this Mitti is not using its own ATEM or NDI integration. Don\'t enable rules while its own ATEM/NDI trigger points at automitti, or both will act on every take.' : `${esc(pd?.label || 'This player')} can't follow a switcher by itself: these rules are what roll it on a take.`}</p>
+    <p class="help">${ints.length ? 'The same choices Mitti offers for an ATEM, run from here — for when this Mitti is not using its own ATEM or NDI integration. Don\'t enable rules while its own ATEM/NDI trigger points at autoplayer, or both will act on every take.' : `${esc(pd?.label || 'This player')} can't follow a switcher by itself: these rules are what roll it on a take.`}</p>
   </fieldset>
 
   <fieldset>

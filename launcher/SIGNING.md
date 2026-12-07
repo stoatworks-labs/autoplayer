@@ -1,4 +1,4 @@
-# Signing & notarizing the automitti desktop app (optional)
+# Signing & notarizing the autoplayer desktop app (optional)
 
 **Released builds are already signed and notarised.** I build each release on my own
 Mac with the repo's [`scripts/release.sh`](../scripts/release.sh), and the Developer ID
@@ -30,7 +30,7 @@ Passwords. **Not** your real Apple ID password. Find your identity's full name w
    nested Mach-Os that must be signed for the bundle to notarize,
 3. runs `tauri build --target universal-apple-darwin`, which signs the `.app`,
 4. notarises and staples the `.app`, puts it in a `.dmg`, and notarises and staples
-   that too, as `dist/release/automitti-<version>-macos-universal.dmg`.
+   that too, as `dist/release/autoplayer-<version>-macos-universal.dmg`.
 
 The `.dmg` then goes up to the GitHub release with `gh release create`.
 
