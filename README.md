@@ -57,18 +57,18 @@ NDI® is a registered trademark of Vizrt NDI AB ([ndi.video](https://ndi.video))
 
 ## Download
 
-**[v0.2.1](https://github.com/stoatworks-labs/automitti/releases/tag/v0.2.1)** — prebuilt for macOS. Pick your platform:
+**[v0.2.1](https://github.com/stoatworks-labs/autoplayer/releases/tag/v0.2.1)** — prebuilt for macOS. Pick your platform:
 
 <details>
 <summary><b>macOS</b> — Universal (Apple Silicon + Intel)</summary>
 
 | Build | Download | Size |
 | --- | --- | --- |
-| Universal (Apple Silicon + Intel) · .dmg disk image | [`automitti-0.2.1-macos-universal.dmg`](https://github.com/stoatworks-labs/automitti/releases/download/v0.2.1/automitti-0.2.1-macos-universal.dmg) | 83 MB |
+| Universal (Apple Silicon + Intel) · .dmg disk image | [`automitti-0.2.1-macos-universal.dmg`](https://github.com/stoatworks-labs/autoplayer/releases/download/v0.2.1/automitti-0.2.1-macos-universal.dmg) | 83 MB |
 
 </details>
 
-All builds, checksums and release notes: [github.com/stoatworks-labs/automitti/releases](https://github.com/stoatworks-labs/automitti/releases).
+All builds, checksums and release notes: [github.com/stoatworks-labs/autoplayer/releases](https://github.com/stoatworks-labs/autoplayer/releases).
 
 macOS builds are signed and notarised by Apple, so they open normally — no Gatekeeper warning and no quarantine step.
 

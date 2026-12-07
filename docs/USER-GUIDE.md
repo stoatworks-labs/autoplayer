@@ -226,8 +226,8 @@ address for frames on one screen only.
   and there's one per machine. Close it, or run autoplayer on another Mac.
 
 Protocol research, the driver contract and how to add your own switcher or player are in the
-[README](https://github.com/stoatworks-labs/automitti#readme) and the other files in
-[docs/](https://github.com/stoatworks-labs/automitti/tree/main/docs).
+[README](https://github.com/stoatworks-labs/autoplayer#readme) and the other files in
+[docs/](https://github.com/stoatworks-labs/autoplayer/tree/main/docs).
 
 Not affiliated with or endorsed by imimot (Mitti), Figure 53 (QLab), Roland, Analog Way,
 Blackmagic Design or Vizrt. NDI® is a registered trademark of Vizrt NDI AB
