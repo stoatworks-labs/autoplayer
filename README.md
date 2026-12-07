@@ -30,7 +30,7 @@ copied across the first time autoplayer starts, and the old folder is left as it
 emulated ATEM that was already set up keeps the name *automitti* until you change it, so Mitti
 still finds it.
 
-The [project page](https://stoatworks-labs.com/software/automitti/) has the downloads and the [user guide](https://stoatworks-labs.com/software/automitti/guide/).
+The [project page](https://stoatworks-labs.com/software/autoplayer/) has the downloads and the [user guide](https://stoatworks-labs.com/software/autoplayer/guide/).
 
 ![The clip display: current clip, big countdown, elapsed, remaining, TRT, and the next clip with its TRT](docs/hero.png)
 
