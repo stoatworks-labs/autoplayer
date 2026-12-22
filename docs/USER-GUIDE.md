@@ -51,7 +51,9 @@ browser.
 ## Install and start it
 
 1. Open the disk image and drag **autoplayer** to Applications.
-2. Open it. It lives in the menu bar; its window has a **Network interface** and a **Port**
+2. Open it, and say yes when macOS asks about your **local network**: without that it can't reach
+   your switcher. If it's off, the app says so when it starts, and the switch is in System
+   Settings > Privacy & Security > Local Network. It lives in the menu bar; its window has a **Network interface** and a **Port**
    (8710 unless you change it).
 3. Press **Start server**, then **Open**. The control page opens in your browser at
    `http://<this Mac>:8710/`, and any other machine on the network can open the same address.

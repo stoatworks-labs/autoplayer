@@ -25,6 +25,11 @@ mode = "env"
 AUTOPLAYER_PORT = "{port}"
 AUTOPLAYER_HOST = "{host}"
 
+# Checked at launch; macOS asks the first time.
+[[permission]]
+kind = "local-network"
+why = "Without it, autoplayer cannot reach your switcher or a player on another machine."
+
 [app.theme]
 bg = "#0e1014"
 panel = "#171a20"
